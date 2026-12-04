@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>(function(){var l=new URLSearchParams(location.search).get("lang");try{if(l)localStorage.setItem("lang",l);l=l||localStorage.getItem("lang")}catch(e){}l=l==="ar"?"ar":"en";document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr"})()</script>
+<meta charset="utf-8" />
+<link rel="icon" href="data:," />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Akram Emara — IT &amp; Cybersecurity Manager · Web Developer</title>
+<meta name="description" content="Portfolio of Akram Emara — IT &amp; cybersecurity manager and web developer building 3D web experiences and full-stack products." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700;800&family=Syne:wght@500;700;800&family=Manrope:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css?v=3" />
+<script type="importmap">
+  { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js" } }
+</script>
+</head>
+<body>
+
+<!-- Preloader -->
+<div class="loader" id="loader">
+  <div class="loader__inner">
+    <div class="loader__name"><span data-ar="أكرم">Akram</span><span data-ar="عمارة">Emara</span></div>
+    <div class="loader__count" id="loaderCount">000</div>
+  </div>
+  <div class="loader__bar"><i id="loaderBar"></i></div>
+</div>
+
+<canvas id="gl"></canvas>
+<div class="grain"></div>
+<div class="cursor" id="cursor"><span class="cursor__label" id="cursorLabel"></span></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<header class="nav">
+  <a href="#top" class="nav__logo" data-cursor="hover"><b>AE</b><span>©2026</span></a>
+  <nav class="nav__links">
+    <a href="#about" data-cursor="hover" data-ar="نبذة">About</a>
+    <a href="#work" data-cursor="hover" data-ar="أعمالي">Work</a>
+    <a href="#skills" data-cursor="hover" data-ar="المهارات">Skills</a>
+    <a href="#contact" data-cursor="hover" data-ar="تواصل">Contact</a>
+  </nav>
+  <div class="nav__right"><div class="nav__status"><i></i><span id="navStatus"></span></div><button type="button" class="langbtn" id="langBtn" data-cursor="hover" data-ar="English">العربية</button></div>
+</header>
+
+<div class="progress"><i id="progress"></i></div>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" data-scene="0">
+    <div class="hero__meta hero__meta--l reveal-up"><span id="heroRole"></span></div>
+    <div class="hero__meta hero__meta--r reveal-up"><span id="heroLoc"></span></div>
+    <h1 class="hero__title">
+      <span class="line"><span class="split" id="heroFirst"></span></span>
+      <span class="line line--indent"><em class="serif" id="heroArabic"></em><span class="split" id="heroLast"></span></span>
+    </h1>
+    <p class="hero__tag reveal-up" id="heroTag"></p>
+    <div class="hero__scroll reveal-up"><span data-ar="مرر">Scroll</span><i></i></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about" data-scene="1">
+    <div class="about__grid">
+      <div class="portrait" id="portrait" data-cursor="view" data-cursor-label="Hello">
+        <div class="portrait__frame">
+          <img src="assets/me.jpg" alt="Portrait of Akram Emara" id="portraitImg" />
+          <div class="portrait__fallback"><span>AE</span><small>drop your photo at assets/me.jpg</small></div>
+          <div class="portrait__shine"></div>
+        </div>
+        <div class="portrait__tag">( Akram Emara )</div>
+      </div>
+      <div class="about__text">
+        <div class="eyebrow" data-ar="01 — نبذة">01 — About</div>
+        <p class="manifesto" id="manifesto"></p>
+        <div class="about__facts">
+          <div><small data-ar="التعليم">Education</small><b id="eduDegree"></b><span id="eduSchool"></span></div>
+          <div><small data-ar="في التقنية">In IT</small><b class="counter" data-to="6">0</b><span data-ar="سنوات في القطاع الصحي">years · healthcare IT</span></div>
+          <div><small data-ar="أنجزتها">Built</small><b class="counter" data-to="5">0</b><span data-ar="مشروعاً ونظاماً">projects &amp; systems</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true"><div class="marquee__track" id="marquee"></div></div>
+
+  <!-- WORK -->
+  <section class="work" id="work" data-scene="2">
+    <div class="work__head">
+      <div class="eyebrow" data-ar="02 — أعمالي">02 — My work</div>
+      <h2 class="big"><span data-ar="أشياء">Things I've</span><br /><em class="serif" data-ar="بنيتها">built</em></h2>
+      <nav class="filters" id="filters"></nav>
+    </div>
+    <div id="groups"></div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="skills" id="skills" data-scene="3">
+    <div class="eyebrow" data-ar="03 — القدرات">03 — Capabilities</div>
+    <ul class="skills__list" id="skills_list"></ul>
+    <div class="exp">
+      <div class="exp__col">
+        <div class="eyebrow" data-ar="الخبرات">Experience</div>
+        <ol class="exp__list" id="expList"></ol>
+      </div>
+      <div class="exp__col">
+        <div class="eyebrow" data-ar="الشهادات">Certified</div>
+        <div class="certs" id="certs"></div>
+        <div class="eyebrow" style="margin-top:50px" data-ar="التكريم">Recognition</div>
+        <ul class="awards" id="awards"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact" data-scene="4">
+    <div class="eyebrow" data-ar="04 — تواصل">04 — Contact</div>
+    <h2 class="contact__title">
+      <span class="line"><span class="split" data-ar="لنبنِ">Let's build</span></span>
+      <span class="line"><em class="serif split" data-ar="شيئاً">something</em> <span class="split" data-ar="مميزاً.">loud.</span></span>
+    </h2>
+    <a class="magnet" id="mailBtn" href="#" data-cursor="hover"><span class="magnet__inner"><span data-ar="راسلني">Say hello</span> <b>↗</b></span></a>
+    <div class="contact__foot">
+      <div class="socials" id="socials"></div>
+      <div class="contact__copy">© <span id="year"></span> <span data-ar="أكرم عمارة">Akram Emara</span></div>
+      <a href="#top" class="totop" data-cursor="hover" data-ar="للأعلى ↑">Back to top ↑</a>
+    </div>
+  </section>
+</main>
+
+<noscript><style>.loader{display:none}</style></noscript>
+<script src="content.js?v=3"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="module" src="main.js?v=3"></script>
+</body>
+</html>
