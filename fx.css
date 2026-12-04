@@ -35,3 +35,12 @@ html[lang="ar"] .hero__title .char, html[lang="ar"] .contact__title .char { colo
 @media (prefers-reduced-motion: reduce) { .floor i, .hero__title .char, .contact__title .char, .big .serif, .group__head h3, .card__media::before { animation: none; } }
 html[lang="ar"] .hero__title .char, html[lang="ar"] .contact__title .char { -webkit-background-clip: text !important; background-clip: text !important; background-size: 300% 100% !important; }
 html[lang="ar"] .hero__title .char, html[lang="ar"] .contact__title .char { padding: .24em .04em .12em; margin: -.24em -.04em -.12em; }
+
+.reach { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; margin-top: 8vh; }
+.reach a { display: flex; flex-direction: column; gap: 6px; padding: 22px 24px; border: 1px solid var(--line); border-radius: 22px; background: rgba(255,255,255,.04); backdrop-filter: blur(10px); transition: border-color .3s; }
+.reach a:hover { border-color: var(--acc); }
+.reach small { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--mute); }
+.reach b { font: 700 clamp(18px, 2vw, 30px) var(--body); direction: ltr; unicode-bidi: isolate; overflow-wrap: anywhere; }
+.reach span { color: var(--mute); font-size: 14px; direction: ltr; unicode-bidi: isolate; }
+html[lang="ar"] .reach b, html[lang="ar"] .reach span { align-self: flex-end; }
+.contact .reach + .contact__foot { margin-top: 40px; }
