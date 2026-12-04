@@ -7,7 +7,8 @@ gsap.registerPlugin(ScrollTrigger);
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const isTouch = matchMedia("(hover: none)").matches;
+const isTouch = matchMedia("(hover: none), (pointer: coarse)").matches || innerWidth <= 820;
+if (isTouch) document.documentElement.classList.add("touch");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const mouse = { x: innerWidth / 2, y: innerHeight / 2, nx: 0, ny: 0 };
 
@@ -45,6 +46,7 @@ $("#manifesto").innerHTML = t(SITE.manifesto).split(" ").map((w) => `<span class
 const total = SITE.groups.reduce((n, g) => n + g.projects.filter((p) => p.year).length, 0);
 [...$("#manifesto").parentElement.querySelectorAll(".counter")].pop().dataset.to = total;
 
+$("#mTotal").textContent = total;
 const words = AR ? ["أنظمة المستشفيات", "لوحات المتابعة", "الأمن السيبراني", "التطبيقات", "ثلاثي الأبعاد", "الأتمتة"] : ["Hospital Systems", "Dashboards", "Cybersecurity", "Apps", "3D Web", "AI Automation"];
 $("#marquee").innerHTML = [...words, ...words, ...words, ...words].map((w) => `<span>${esc(w)}</span>`).join("");
 
@@ -468,4 +470,34 @@ Promise.all([ready, loadTl.then()]).then(() => {
     .to(heroChars, { yPercent: 0, rotate: 0, duration: 1.4, stagger: 0.045, ease: "expo.out" }, "<0.1")
     .to("#heroArabic", { opacity: 1, x: 0, duration: 1.2, ease: "expo.out" }, "<0.5")
     .to(".reveal-up", { opacity: 1, y: 0, duration: 1.2, stagger: 0.08, ease: "expo.out" }, "<0.1");
+});
+
+/* ═════════════════ PHONE ═════════════════ */
+// bottom bar highlights the section you are in
+const dockLinks = $$("#dock a");
+const dockIds = ["#top", "#about", "#work", "#skills", "#contact"];
+function dockUpdate() {
+  let on = 0;
+  dockIds.forEach((id, i) => { if (i && $(id).getBoundingClientRect().top < innerHeight * 0.55) on = i; });
+  dockLinks.forEach((a, i) => a.classList.toggle("is-on", i === on));
+}
+addEventListener("scroll", dockUpdate, { passive: true });
+dockUpdate();
+
+// swipe rows: the card in the middle lights up and a counter follows it
+$$(".group").forEach((g) => {
+  const row = $(".grid", g), cs = $$(".card", row);
+  const hint = document.createElement("div");
+  hint.className = "swipe";
+  hint.innerHTML = `<span>${AR ? "← اسحب" : "Swipe →"}</span><b></b>`;
+  g.appendChild(hint);
+  const update = () => {
+    const mid = row.getBoundingClientRect().left + row.clientWidth / 2;
+    let best = 0, dist = Infinity;
+    cs.forEach((c, i) => { const r = c.getBoundingClientRect(); const d = Math.abs(r.left + r.width / 2 - mid); if (d < dist) { dist = d; best = i; } });
+    cs.forEach((c, i) => c.classList.toggle("is-mid", i === best));
+    $("b", hint).textContent = `${best + 1} / ${cs.length}`;
+  };
+  row.addEventListener("scroll", update, { passive: true });
+  update();
 });
